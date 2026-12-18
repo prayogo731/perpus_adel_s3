@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Admin - PERPUSTAKAAN DIGITAL</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body data-page="admin">
+  <div class="page-loader" id="pageLoader"><div class="spinner"></div></div>
+  <div class="side-backdrop" id="sideBackdrop"></div>
+
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="index.html"><span class="brand-logo">📚</span><span>PERPUSTAKAAN<br>DIGITAL</span></a>
+      <button class="side-link active" data-section="dashboard" type="button">📊 Dashboard</button>
+      <button class="side-link" data-section="books" type="button">📚 Kelola Buku</button>
+      <button class="side-link" data-section="book-form" type="button">➕ Tambah Buku</button>
+      <button class="side-link" data-section="categories" type="button">🏷️ Kategori</button>
+      <button class="side-link" data-section="members" type="button">👥 Data Anggota</button>
+      <button class="side-link" data-section="loans" type="button">📥 Peminjaman <span class="count hidden" id="pendingCount">0</span></button>
+      <button class="side-link" data-section="returns" type="button">📤 Pengembalian</button>
+      <button class="side-link" data-section="reports" type="button">📈 Laporan</button>
+      <button class="side-link" data-section="settings" type="button">⚙️ Pengaturan</button>
+      <div class="side-spacer"></div>
+      <button class="side-link" id="logoutBtn" type="button">🚪 Logout</button>
+    </aside>
+
+    <div class="main">
+      <div class="topbar">
+        <div style="display:flex;align-items:center;gap:12px">
+          <button class="menu-btn" id="menuBtn" aria-label="Buka menu" type="button">☰</button>
+          <h1 id="sectionTitle">Dashboard</h1>
+        </div>
+        <div class="who"><span id="adminName" class="muted"></span><span class="avatar" id="adminAvatar" style="width:38px;height:38px"></span></div>
+      </div>
+
+      <!-- ============ DASHBOARD ============ -->
+      <section id="sec-dashboard">
+        <div class="stat-grid">
+          <div class="stat-card"><div class="stat-icon">📚</div><div><div class="num" id="dBooks">–</div><div class="lbl">Total buku</div></div></div>
+          <div class="stat-card"><div class="stat-icon">👥</div><div><div class="num" id="dMembers">–</div><div class="lbl">Total anggota</div></div></div>
+          <div class="stat-card"><div class="stat-icon">🔁</div><div><div class="num" id="dLoans">–</div><div class="lbl">Total peminjaman</div></div></div>
+          <div class="stat-card"><div class="stat-icon">✅</div><div><div class="num" id="dAvailable">–</div><div class="lbl">Eksemplar tersedia</div></div></div>
+          <div class="stat-card"><div class="stat-icon">📖</div><div><div class="num" id="dBorrowed">–</div><div class="lbl">Sedang dipinjam</div></div></div>
+          <div class="stat-card"><div class="stat-icon">⏳</div><div><div class="num" id="dPending">–</div><div class="lbl">Menunggu persetujuan</div></div></div>
+        </div>
+        <div class="grid-2">
+          <div class="panel">
+            <h2>Statistik Peminjaman (6 bulan terakhir)</h2>
+            <div class="bar-chart" id="chartBars"></div>
+            <div class="bar-labels" id="chartLabels"></div>
+          </div>
+          <div class="panel">
+            <h2>Aktivitas Terbaru</h2>
+            <ul class="activity-list" id="activityList"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ KELOLA BUKU ============ -->
+      <section id="sec-books" class="hidden">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Daftar Buku</h2>
+            <button class="btn btn-sm" id="addBookShortcut" type="button">➕ Tambah Buku</button>
+          </div>
+          <div class="filter-bar">
+            <input class="input" type="search" id="bookSearch" placeholder="Cari judul / penulis...">
+          </div>
+          <div class="table-wrap">
+            <table class="data stack">
+              <thead><tr><th>Buku</th><th>Kategori</th><th>Stok</th><th>Status</th><th>File</th><th>Aksi</th></tr></thead>
+              <tbody id="booksBody"></tbody>
+            </table>
+          </div>
+          <nav class="pagination" id="booksPager"></nav>
+        </div>
+      </section>
+
+      <!-- ============ FORM BUKU ============ -->
+      <section id="sec-book-form" class="hidden">
+        <div class="panel">
+          <div class="panel-head"><h2 id="bookFormTitle">Tambah Buku</h2></div>
+          <form id="bookForm" novalidate>
+            <input type="hidden" id="bookId">
+            <div class="form-grid">
+              <div class="field full"><label for="bTitle">Judul *</label><input class="input" id="bTitle" maxlength="200" required></div>
+              <div class="field"><label for="bAuthor">Penulis *</label><input class="input" id="bAuthor" maxlength="150" required></div>
+              <div class="field"><label for="bPublisher">Penerbit</label><input class="input" id="bPublisher" maxlength="150"></div>
+              <div class="field"><label for="bYear">Tahun terbit</label><input class="input" id="bYear" type="number" min="1000" max="2100"></div>
+              <div class="field"><label for="bIsbn">ISBN</label><input class="input" id="bIsbn" maxlength="30"></div>
+              <div class="field"><label for="bCategory">Kategori</label><select class="input" id="bCategory"><option value="">— Tanpa kategori —</option></select></div>
+              <div class="field"><label for="bStock">Stok *</label><input class="input" id="bStock" type="number" min="0" value="1" required></div>
+              <div class="field"><label for="bActive">Status buku</label>
+                <select class="input" id="bActive"><option value="true">Aktif (tampil di katalog)</option><option value="false">Nonaktif (disembunyikan)</option></select>
+              </div>
+              <div class="field full"><label for="bDesc">Deskripsi</label><textarea class="input" id="bDesc" rows="5"></textarea></div>
+              <div class="field">
+                <label for="bCover">Cover buku</label>
+                <input class="input" id="bCover" type="file" accept="image/jpeg,image/png,image/webp">
+                <span class="file-hint">JPG/PNG/WebP, maks. 5 MB.</span>
+                <img class="upload-preview hidden" id="coverPreview" alt="Pratinjau cover">
+              </div>
+              <div class="field">
+                <label for="bPdf">File PDF buku</label>
+                <input class="input" id="bPdf" type="file" accept="application/pdf">
+                <span class="file-hint" id="pdfHint">PDF, maks. 50 MB. Disimpan privat.</span>
+              </div>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <button class="btn" type="submit" id="bookSubmit">Simpan Buku</button>
+              <button class="btn btn-outline" type="button" id="bookCancel">Batal</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ============ KATEGORI ============ -->
+      <section id="sec-categories" class="hidden">
+        <div class="panel">
+          <div class="panel-head"><h2>Kategori Buku</h2><button class="btn btn-sm" id="addCategoryBtn" type="button">➕ Tambah Kategori</button></div>
+          <div class="table-wrap">
+            <table class="data stack">
+              <thead><tr><th>Nama</th><th>Deskripsi</th><th>Jumlah Buku</th><th>Aksi</th></tr></thead>
+              <tbody id="categoriesBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ANGGOTA ============ -->
+      <section id="sec-members" class="hidden">
+        <div class="panel">
+          <div class="panel-head"><h2>Data Anggota</h2></div>
+          <div class="filter-bar"><input class="input" type="search" id="memberSearch" placeholder="Cari nama / email..."></div>
+          <div class="table-wrap">
+            <table class="data stack">
+              <thead><tr><th>Anggota</th><th>Email</th><th>Terdaftar</th><th>Status</th><th>Aksi</th></tr></thead>
+              <tbody id="membersBody"></tbody>
+            </table>
+          </div>
+          <nav class="pagination" id="membersPager"></nav>
+        </div>
+      </section>
+
+      <!-- ============ PEMINJAMAN ============ -->
+      <section id="sec-loans" class="hidden">
+        <div class="panel">
+          <div class="panel-head"><h2>Peminjaman & Pengajuan</h2></div>
+          <div class="filter-bar">
+            <select class="input" id="loanStatusFilter">
+              <option value="pending">Menunggu persetujuan</option>
+              <option value="approved">Sedang dipinjam</option>
+              <option value="returned">Dikembalikan</option>
+              <option value="rejected">Ditolak</option>
+              <option value="">Semua status</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table class="data stack">
+              <thead><tr><th>Buku</th><th>Anggota</th><th>Diajukan</th><th>Pinjam</th><th>Jatuh Tempo</th><th>Status</th><th>Aksi</th></tr></thead>
+              <tbody id="loansBody"></tbody>
+            </table>
+          </div>
+          <nav class="pagination" id="loansPager"></nav>
+        </div>
+      </section>
+
+      <!-- ============ PENGEMBALIAN ============ -->
+      <section id="sec-returns" class="hidden">
+        <div class="panel">
+          <div class="panel-head"><h2>Pengembalian Buku</h2></div>
+          <div class="filter-bar">
+            <label style="display:flex;align-items:center;gap:8px;font-size:.9rem"><input type="checkbox" id="onlyOverdue"> Hanya yang terlambat</label>
+          </div>
+          <div class="table-wrap">
+            <table class="data stack">
+              <thead><tr><th>Buku</th><th>Anggota</th><th>Pinjam</th><th>Jatuh Tempo</th><th>Keterangan</th><th>Aksi</th></tr></thead>
+              <tbody id="returnsBody"></tbody>
+            </table>
+          </div>
+          <nav class="pagination" id="returnsPager"></nav>
+        </div>
+      </section>
+
+      <!-- ============ LAPORAN ============ -->
+      <section id="sec-reports" class="hidden">
+        <div class="panel">
+          <div class="panel-head"><h2>Laporan Peminjaman</h2><button class="btn btn-sm btn-outline" id="exportCsv" type="button">⬇️ Ekspor CSV</button></div>
+          <div class="filter-bar">
+            <div><label class="muted" style="font-size:.78rem">Dari tanggal</label><input class="input" type="date" id="repFrom"></div>
+            <div><label class="muted" style="font-size:.78rem">Sampai tanggal</label><input class="input" type="date" id="repTo"></div>
+            <div><label class="muted" style="font-size:.78rem">Status</label>
+              <select class="input" id="repStatus">
+                <option value="">Semua</option><option value="pending">Menunggu</option><option value="approved">Dipinjam</option>
+                <option value="returned">Dikembalikan</option><option value="rejected">Ditolak</option>
+              </select>
+            </div>
+            <div style="align-self:end"><button class="btn" id="repRun" type="button">Tampilkan</button></div>
+          </div>
+          <div class="stat-grid" id="repSummary"></div>
+          <div class="table-wrap">
+            <table class="data stack">
+              <thead><tr><th>Tanggal Ajuan</th><th>Buku</th><th>Anggota</th><th>Pinjam</th><th>Jatuh Tempo</th><th>Kembali</th><th>Status</th></tr></thead>
+              <tbody id="reportBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PENGATURAN ============ -->
+      <section id="sec-settings" class="hidden">
+        <div class="grid-2">
+          <div class="panel">
+            <h2>Profil Admin</h2>
+            <form id="adminProfileForm" novalidate>
+              <div class="field"><label for="setName">Nama lengkap</label><input class="input" id="setName" maxlength="80" required></div>
+              <div class="field"><label for="setEmail">Email</label><input class="input" id="setEmail" disabled></div>
+              <div class="field"><label for="setAvatar">Foto profil</label><input class="input" id="setAvatar" type="file" accept="image/jpeg,image/png,image/webp"></div>
+              <button class="btn" type="submit">Simpan Profil</button>
+            </form>
+          </div>
+          <div class="panel">
+            <h2>Ganti Password</h2>
+            <form id="passwordForm" novalidate>
+              <div class="field"><label for="setPw">Password baru</label><input class="input" id="setPw" type="password" autocomplete="new-password" placeholder="Min. 8 karakter, huruf & angka"></div>
+              <div class="field"><label for="setPw2">Konfirmasi password</label><input class="input" id="setPw2" type="password" autocomplete="new-password"></div>
+              <button class="btn" type="submit">Ubah Password</button>
+            </form>
+            <p class="file-hint" style="margin-top:14px">Menambah admin baru dilakukan manual lewat SQL Editor Supabase (lihat README).</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

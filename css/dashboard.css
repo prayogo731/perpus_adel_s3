@@ -1,0 +1,117 @@
+/* =====================================================================
+   PERPUSTAKAAN DIGITAL - dashboard.css (dashboard member & admin)
+   ===================================================================== */
+
+/* ---------- Layout admin ---------- */
+.app { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; background: var(--pink-50); }
+.sidebar {
+  background: #fff; border-right: 1px solid var(--border); padding: 22px 16px; position: sticky; top: 0;
+  height: 100vh; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; transition: transform var(--transition); z-index: 100;
+}
+.sidebar .brand { padding: 0 8px 18px; }
+.side-link {
+  display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-radius: 12px; color: var(--text);
+  font-weight: 500; font-size: 0.92rem; border: none; background: none; width: 100%; text-align: left; transition: all var(--transition);
+}
+.side-link:hover { background: var(--pink-100); color: var(--pink-700); }
+.side-link.active { background: var(--pink-500); color: #fff; box-shadow: var(--shadow); }
+.side-link .count { margin-left: auto; background: var(--pink-100); color: var(--pink-700); border-radius: 999px; font-size: 0.72rem; padding: 1px 9px; }
+.side-link.active .count { background: rgba(255,255,255,.25); color: #fff; }
+.side-spacer { flex: 1; }
+
+.main { padding: 24px 30px 50px; min-width: 0; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 26px; flex-wrap: wrap; }
+.topbar h1 { font-size: 1.5rem; color: var(--pink-700); }
+.topbar .who { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; }
+.menu-btn { display: none; width: 42px; height: 42px; border-radius: 12px; border: none; background: var(--pink-100); color: var(--pink-700); font-size: 1.2rem; }
+.side-backdrop { display: none; }
+
+@media (max-width: 960px) {
+  .app { grid-template-columns: 1fr; }
+  .sidebar { position: fixed; left: 0; top: 0; width: 270px; transform: translateX(-105%); box-shadow: var(--shadow-lg); }
+  .sidebar.open { transform: none; }
+  .side-backdrop.show { display: block; position: fixed; inset: 0; background: rgba(45,34,48,.4); z-index: 90; }
+  .menu-btn { display: block; }
+  .main { padding: 18px 16px 40px; }
+}
+
+/* ---------- Panel / kartu ---------- */
+.panel { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); margin-bottom: 22px; }
+.panel h2 { font-size: 1.1rem; color: var(--pink-700); margin-bottom: 14px; }
+.panel-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+.panel-head h2 { margin: 0; }
+.grid-2 { display: grid; grid-template-columns: 2fr 1fr; gap: 22px; }
+@media (max-width: 1100px) { .grid-2 { grid-template-columns: 1fr; } }
+
+/* ---------- Welcome (member) ---------- */
+.welcome {
+  display: flex; align-items: center; gap: 18px; padding: 26px; border-radius: 20px; margin-bottom: 22px;
+  background: linear-gradient(135deg, var(--pink-400), var(--pink-600)); color: #fff; box-shadow: var(--shadow-lg); flex-wrap: wrap;
+}
+.welcome .avatar { width: 72px; height: 72px; font-size: 1.6rem; border: 3px solid rgba(255,255,255,.7); }
+.welcome h1 { font-size: 1.4rem; }
+.welcome p { opacity: .9; font-size: 0.9rem; }
+
+/* ---------- Tabs ---------- */
+.tabs { display: flex; gap: 6px; margin-bottom: 20px; overflow-x: auto; padding-bottom: 4px; }
+.tab-btn { padding: 9px 18px; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--text); font-weight: 500; font-size: 0.88rem; white-space: nowrap; transition: all var(--transition); }
+.tab-btn:hover { background: var(--pink-100); }
+.tab-btn.active { background: var(--pink-500); color: #fff; border-color: var(--pink-500); }
+
+/* ---------- Tabel ---------- */
+.table-wrap { overflow-x: auto; border-radius: 12px; }
+table.data { width: 100%; border-collapse: collapse; font-size: 0.88rem; min-width: 640px; }
+table.data th { text-align: left; background: var(--pink-50); color: var(--pink-700); font-weight: 600; padding: 12px 14px; white-space: nowrap; }
+table.data td { padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+table.data tr:hover td { background: #fffafc; }
+.cell-book { display: flex; align-items: center; gap: 12px; min-width: 200px; }
+.cell-book img, .cell-book .thumb-fb { width: 40px; height: 54px; border-radius: 6px; object-fit: cover; background: var(--pink-100); display: grid; place-items: center; flex-shrink: 0; }
+.row-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* Tabel jadi kartu di HP */
+@media (max-width: 640px) {
+  table.data.stack { min-width: 0; }
+  table.data.stack thead { display: none; }
+  table.data.stack tr { display: block; border: 1px solid var(--border); border-radius: 12px; margin-bottom: 12px; padding: 8px; }
+  table.data.stack td { display: flex; justify-content: space-between; gap: 12px; border: none; padding: 6px 8px; text-align: right; }
+  table.data.stack td::before { content: attr(data-label); font-weight: 600; color: var(--text-soft); text-align: left; }
+  table.data.stack td.nolabel::before { display: none; }
+  table.data.stack tr:hover td { background: none; }
+}
+
+/* ---------- Dashboard stat ---------- */
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; margin-bottom: 22px; }
+
+/* ---------- Grafik batang (CSS murni) ---------- */
+.bar-chart { display: flex; align-items: flex-end; gap: 14px; height: 220px; padding: 10px 6px 0; border-bottom: 2px solid var(--border); }
+.bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 6px; min-width: 0; }
+.bar { width: 100%; max-width: 54px; background: linear-gradient(180deg, var(--pink-400), var(--pink-600)); border-radius: 10px 10px 0 0; min-height: 4px; transition: height 0.7s ease; position: relative; }
+.bar-val { font-size: 0.78rem; font-weight: 600; color: var(--pink-700); }
+.bar-labels { display: flex; gap: 14px; padding: 8px 6px 0; }
+.bar-labels span { flex: 1; text-align: center; font-size: 0.75rem; color: var(--text-soft); }
+
+/* ---------- Aktivitas ---------- */
+.activity-list { list-style: none; display: flex; flex-direction: column; gap: 4px; max-height: 340px; overflow-y: auto; }
+.activity-list li { padding: 10px 12px; border-left: 3px solid var(--pink-300); background: var(--pink-50); border-radius: 0 10px 10px 0; font-size: 0.84rem; }
+.activity-list small { display: block; color: var(--text-soft); font-size: 0.74rem; }
+
+/* ---------- Upload ---------- */
+.upload-preview { width: 90px; height: 120px; border-radius: 10px; object-fit: cover; background: var(--pink-100); border: 1px solid var(--border); display: block; margin-top: 6px; }
+.file-hint { font-size: 0.78rem; color: var(--text-soft); }
+
+/* ---------- Loan card (member) ---------- */
+.loan-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.loan-card { display: flex; gap: 14px; padding: 16px; border: 1px solid var(--border); border-radius: var(--radius); background: #fff; transition: all var(--transition); }
+.loan-card:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+.loan-card img, .loan-card .thumb-fb { width: 64px; height: 88px; border-radius: 8px; object-fit: cover; background: var(--pink-100); display: grid; place-items: center; flex-shrink: 0; }
+.loan-card h4 { font-size: 0.95rem; line-height: 1.3; }
+.loan-card .info { font-size: 0.8rem; color: var(--text-soft); display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.loan-card .row-actions { margin-top: 8px; }
+
+/* ---------- Filter bar ---------- */
+.filter-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.filter-bar .input { max-width: 260px; }
+
+/* ---------- Detail anggota ---------- */
+.member-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.member-head .avatar { width: 60px; height: 60px; }

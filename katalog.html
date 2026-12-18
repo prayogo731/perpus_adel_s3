@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Koleksi Buku - PERPUSTAKAAN DIGITAL</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="katalog">
+  <div class="page-loader" id="pageLoader"><div class="spinner"></div></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html"><span class="brand-logo">📚</span><span>PERPUSTAKAAN DIGITAL</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="katalog.html" class="active">Koleksi Buku</a></li>
+        <li><a href="index.html#kategori">Kategori</a></li>
+        <li><a href="index.html#tentang">Tentang</a></li>
+        <li id="navAuth"><a class="btn btn-sm" href="login.html">Login</a></li>
+      </ul>
+      <button class="nav-toggle" id="navToggle" aria-label="Buka menu" type="button">☰</button>
+    </div>
+  </header>
+
+  <div class="page-title">
+    <div class="container">
+      <h1>Koleksi Buku</h1>
+      <p id="resultInfo">Telusuri seluruh koleksi perpustakaan.</p>
+    </div>
+  </div>
+
+  <main class="section" style="padding-top:20px">
+    <div class="container">
+      <form class="toolbar" id="filterForm" role="search">
+        <div class="field" style="flex:2 1 260px;margin:0">
+          <input class="input" type="search" id="qInput" placeholder="Cari judul, penulis, atau kategori..." aria-label="Cari">
+        </div>
+        <div class="field" style="margin:0">
+          <select class="input" id="categorySelect" aria-label="Filter kategori"><option value="">Semua kategori</option></select>
+        </div>
+        <div class="field" style="margin:0">
+          <select class="input" id="sortSelect" aria-label="Urutkan">
+            <option value="newest">Terbaru</option>
+            <option value="title">Judul (A–Z)</option>
+          </select>
+        </div>
+        <button class="btn" type="submit">🔍 Cari</button>
+      </form>
+
+      <div class="book-grid" id="bookGrid"></div>
+      <nav class="pagination" id="pagination" aria-label="Halaman"></nav>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border:none;margin:0;padding:0">© <span id="year"></span> PERPUSTAKAAN DIGITAL. Semua hak dilindungi.</div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/katalog.js"></script>
+</body>
+</html>

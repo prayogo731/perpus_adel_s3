@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar - PERPUSTAKAAN DIGITAL</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body data-page="register" class="auth-page">
+  <main class="auth-card">
+    <a class="brand" href="index.html"><span class="brand-logo">📚</span><span>PERPUSTAKAAN DIGITAL</span></a>
+    <h1>Buat Akun</h1>
+    <p class="sub">Daftar sebagai anggota perpustakaan</p>
+
+    <div id="authAlert" class="alert hidden" role="alert"></div>
+
+    <form id="registerForm" novalidate>
+      <div class="field">
+        <label for="regName">Nama lengkap</label>
+        <input class="input" id="regName" name="full_name" type="text" autocomplete="name" placeholder="Nama lengkap Anda" required>
+        <span class="field-error" data-err="full_name"></span>
+      </div>
+      <div class="field">
+        <label for="regEmail">Email</label>
+        <input class="input" id="regEmail" name="email" type="email" autocomplete="email" placeholder="nama@email.com" required>
+        <span class="field-error" data-err="email"></span>
+      </div>
+      <div class="field">
+        <label for="regPassword">Password</label>
+        <div class="pw-wrap">
+          <input class="input" id="regPassword" name="password" type="password" autocomplete="new-password" placeholder="Min. 8 karakter, huruf & angka" required>
+          <button class="pw-toggle" type="button" aria-label="Tampilkan password">👁️</button>
+        </div>
+        <span class="field-error" data-err="password"></span>
+      </div>
+      <div class="field">
+        <label for="regConfirm">Konfirmasi password</label>
+        <input class="input" id="regConfirm" name="confirm" type="password" autocomplete="new-password" required>
+        <span class="field-error" data-err="confirm"></span>
+      </div>
+      <button class="btn btn-block" type="submit">Daftar</button>
+      <p class="auth-foot">Sudah punya akun? <a href="login.html">Masuk</a></p>
+    </form>
+
+    <a class="back-home" href="index.html">← Kembali ke beranda</a>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

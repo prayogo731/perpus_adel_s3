@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PERPUSTAKAAN DIGITAL - Beranda</title>
+  <meta name="description" content="Perpustakaan digital modern: telusuri koleksi, pinjam, dan baca buku secara online.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+  <div class="page-loader" id="pageLoader"><div class="spinner"></div></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-logo">📚</span><span>PERPUSTAKAAN DIGITAL</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="active">Beranda</a></li>
+        <li><a href="katalog.html">Koleksi Buku</a></li>
+        <li><a href="#kategori">Kategori</a></li>
+        <li><a href="#tentang">Tentang</a></li>
+        <li id="navAuth"><a class="btn btn-sm" href="login.html">Login</a></li>
+      </ul>
+      <button class="nav-toggle" id="navToggle" aria-label="Buka menu" type="button">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1>Selamat Datang di Perpustakaan Digital</h1>
+        <p>Jelajahi ribuan koleksi buku, ajukan peminjaman dalam hitungan detik, dan baca buku digital kapan saja dan di mana saja.</p>
+        <form class="search-box" id="heroSearch" role="search">
+          <input type="search" id="heroQuery" placeholder="Cari judul, penulis, atau kategori..." aria-label="Cari buku">
+          <button class="btn" type="submit">🔍 Cari</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="stats" id="stats">
+          <div class="stat-card"><div class="stat-icon">📚</div><div><div class="num" id="statBooks">–</div><div class="lbl">Judul Buku</div></div></div>
+          <div class="stat-card"><div class="stat-icon">👥</div><div><div class="num" id="statMembers">–</div><div class="lbl">Anggota</div></div></div>
+          <div class="stat-card"><div class="stat-icon">🏷️</div><div><div class="num" id="statCategories">–</div><div class="lbl">Kategori</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="container">
+        <div class="section-head">
+          <div><h2>Buku Terbaru</h2><p>Koleksi yang baru ditambahkan</p></div>
+          <a class="btn btn-outline btn-sm" href="katalog.html?sort=newest">Lihat semua →</a>
+        </div>
+        <div class="book-grid" id="latestBooks"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div><h2>Buku Populer</h2><p>Paling sering dipinjam anggota</p></div>
+        </div>
+        <div class="book-grid" id="popularBooks"></div>
+      </div>
+    </section>
+
+    <section class="section alt" id="kategori">
+      <div class="container">
+        <div class="section-head">
+          <div><h2>Kategori Buku</h2><p>Temukan buku sesuai minat Anda</p></div>
+        </div>
+        <div class="category-grid" id="categoryGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="tentang">
+      <div class="container">
+        <div class="section-head">
+          <div><h2>Tentang Perpustakaan</h2><p>Mengapa memilih Perpustakaan Digital</p></div>
+        </div>
+        <div class="about-grid">
+          <div class="about-card"><span class="ico">🔎</span><h3>Katalog Lengkap</h3><p>Cari buku berdasarkan judul, penulis, dan kategori dengan cepat.</p></div>
+          <div class="about-card"><span class="ico">📲</span><h3>Pinjam Online</h3><p>Ajukan peminjaman dari mana saja dan pantau statusnya langsung di dashboard.</p></div>
+          <div class="about-card"><span class="ico">📖</span><h3>Baca Digital</h3><p>Baca buku berformat PDF langsung di browser, aman untuk anggota terdaftar.</p></div>
+          <div class="about-card"><span class="ico">🔐</span><h3>Aman & Terpercaya</h3><p>Akses dilindungi autentikasi dan pembatasan hak akses di sisi database.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>📚 PERPUSTAKAAN DIGITAL</h4>
+          <p>Layanan perpustakaan online untuk menelusuri, meminjam, dan membaca buku secara praktis.</p>
+        </div>
+        <div>
+          <h4>Menu</h4>
+          <a href="index.html">Beranda</a>
+          <a href="katalog.html">Koleksi Buku</a>
+          <a href="login.html">Login</a>
+          <a href="register.html">Daftar</a>
+        </div>
+        <div>
+          <h4>Jam Layanan</h4>
+          <p>Layanan online: 24 jam<br>Proses admin: Senin–Jumat, 08.00–16.00</p>
+        </div>
+      </div>
+      <div class="footer-bottom">© <span id="year"></span> PERPUSTAKAAN DIGITAL. Semua hak dilindungi.</div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

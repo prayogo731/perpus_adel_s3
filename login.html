@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - PERPUSTAKAAN DIGITAL</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body data-page="login" class="auth-page">
+  <main class="auth-card">
+    <a class="brand" href="index.html"><span class="brand-logo">📚</span><span>PERPUSTAKAAN DIGITAL</span></a>
+    <h1 id="authTitle">Masuk</h1>
+    <p class="sub" id="authSub">Masuk ke akun perpustakaan Anda</p>
+
+    <div id="authAlert" class="alert hidden" role="alert"></div>
+
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="loginEmail">Email</label>
+        <input class="input" id="loginEmail" name="email" type="email" autocomplete="email" placeholder="nama@email.com" required>
+      </div>
+      <div class="field">
+        <label for="loginPassword">Password</label>
+        <div class="pw-wrap">
+          <input class="input" id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Password Anda" required>
+          <button class="pw-toggle" type="button" aria-label="Tampilkan password">👁️</button>
+        </div>
+      </div>
+      <div class="auth-links">
+        <a href="#" id="showForgot">Lupa password?</a>
+      </div>
+      <button class="btn btn-block" type="submit">Masuk</button>
+      <p class="auth-foot">Belum punya akun? <a href="register.html">Daftar sekarang</a></p>
+    </form>
+
+    <form id="forgotForm" class="hidden" novalidate>
+      <div class="field">
+        <label for="forgotEmail">Email terdaftar</label>
+        <input class="input" id="forgotEmail" name="email" type="email" autocomplete="email" placeholder="nama@email.com" required>
+      </div>
+      <button class="btn btn-block" type="submit">Kirim Tautan Reset</button>
+      <p class="auth-foot"><a href="#" id="backToLogin">← Kembali ke login</a></p>
+    </form>
+
+    <form id="resetForm" class="hidden" novalidate>
+      <div class="field">
+        <label for="newPassword">Password baru</label>
+        <div class="pw-wrap">
+          <input class="input" id="newPassword" name="password" type="password" autocomplete="new-password" placeholder="Min. 8 karakter, huruf & angka" required>
+          <button class="pw-toggle" type="button" aria-label="Tampilkan password">👁️</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="newPassword2">Konfirmasi password baru</label>
+        <input class="input" id="newPassword2" name="confirm" type="password" autocomplete="new-password" required>
+      </div>
+      <button class="btn btn-block" type="submit">Simpan Password</button>
+    </form>
+
+    <a class="back-home" href="index.html">← Kembali ke beranda</a>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

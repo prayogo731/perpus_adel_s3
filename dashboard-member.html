@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Anggota - PERPUSTAKAAN DIGITAL</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body data-page="member" style="background:var(--pink-50)">
+  <div class="page-loader" id="pageLoader"><div class="spinner"></div></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html"><span class="brand-logo">📚</span><span>PERPUSTAKAAN DIGITAL</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="katalog.html">Koleksi Buku</a></li>
+        <li><a href="dashboard-member.html" class="active">Dashboard</a></li>
+        <li id="navAuth"></li>
+      </ul>
+      <button class="nav-toggle" id="navToggle" aria-label="Buka menu" type="button">☰</button>
+    </div>
+  </header>
+
+  <main class="container" style="padding:28px 0 60px">
+    <section class="welcome">
+      <div class="avatar" id="welcomeAvatar"></div>
+      <div>
+        <h1 id="welcomeName">Selamat datang!</h1>
+        <p id="welcomeEmail"></p>
+      </div>
+      <a class="btn btn-soft" href="katalog.html" style="margin-left:auto">📚 Lihat Katalog</a>
+    </section>
+
+    <section class="stat-grid">
+      <div class="stat-card"><div class="stat-icon">📖</div><div><div class="num" id="sBorrowed">0</div><div class="lbl">Sedang dipinjam</div></div></div>
+      <div class="stat-card"><div class="stat-icon">⏳</div><div><div class="num" id="sPending">0</div><div class="lbl">Menunggu persetujuan</div></div></div>
+      <div class="stat-card"><div class="stat-icon">🗂️</div><div><div class="num" id="sHistory">0</div><div class="lbl">Total riwayat peminjaman</div></div></div>
+      <div class="stat-card"><div class="stat-icon">⚠️</div><div><div class="num" id="sLate">0</div><div class="lbl">Terlambat</div></div></div>
+    </section>
+
+    <div class="tabs" id="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="borrowed" type="button">Sedang Dipinjam</button>
+      <button class="tab-btn" data-tab="requests" type="button">Status Pengajuan</button>
+      <button class="tab-btn" data-tab="history" type="button">Riwayat</button>
+      <button class="tab-btn" data-tab="profile" type="button">Profil</button>
+    </div>
+
+    <section class="panel" id="tab-borrowed"><h2>Buku yang Sedang Dipinjam</h2><div class="loan-list" id="borrowedList"></div></section>
+
+    <section class="panel hidden" id="tab-requests"><h2>Status Pengajuan</h2><div class="loan-list" id="requestList"></div></section>
+
+    <section class="panel hidden" id="tab-history">
+      <h2>Riwayat Peminjaman</h2>
+      <div class="table-wrap">
+        <table class="data stack">
+          <thead><tr><th>Buku</th><th>Tgl Pinjam</th><th>Jatuh Tempo</th><th>Tgl Kembali</th><th>Status</th></tr></thead>
+          <tbody id="historyBody"></tbody>
+        </table>
+      </div>
+      <nav class="pagination" id="historyPager"></nav>
+    </section>
+
+    <section class="panel hidden" id="tab-profile">
+      <h2>Profil Saya</h2>
+      <form id="profileForm" novalidate>
+        <div class="member-head">
+          <div class="avatar" id="profileAvatar"></div>
+          <div class="field" style="margin:0;flex:1">
+            <label for="avatarInput">Foto profil</label>
+            <input class="input" type="file" id="avatarInput" accept="image/jpeg,image/png,image/webp">
+            <span class="file-hint">JPG, PNG, atau WebP, maksimal 2 MB.</span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="profileName">Nama lengkap</label>
+          <input class="input" id="profileName" type="text" maxlength="80" required>
+        </div>
+        <div class="field">
+          <label for="profileEmail">Email</label>
+          <input class="input" id="profileEmail" type="email" disabled>
+        </div>
+        <button class="btn" type="submit">Simpan Perubahan</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/member.js"></script>
+</body>
+</html>
